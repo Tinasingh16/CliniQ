@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="CliniQ – AI-powered health assistant for rural users. Safe health guidance in Hinglish." />
+  <meta name="theme-color" content="#0d6b5e" />
+  <title>CliniQ – Aapka Swasth Saathi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- EMERGENCY OVERLAY -->
+  <div id="emergency-overlay" class="emergency-overlay hidden" role="alertdialog" aria-modal="true" aria-label="Emergency Alert">
+    <div class="emergency-box">
+      <div class="emergency-icon">🚨</div>
+      <h2>EMERGENCY!</h2>
+      <p>Aapki situation serious lag rahi hai.</p>
+      <p class="emergency-msg">⚠️ Turant nazdiki hospital jayein!</p>
+      <div class="emergency-actions">
+        <a href="tel:108" id="btn-call-ambulance" class="btn-emergency-call">
+          📞 108 – Ambulance Call Karein
+        </a>
+        <button id="btn-emergency-close" class="btn-emergency-dismiss">Main theek hoon, continue karo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- APP WRAPPER -->
+  <div class="app-wrapper">
+
+    <!-- HEADER -->
+    <header class="app-header">
+      <div class="header-content">
+        <div class="logo-area">
+          <div class="logo-icon">🏥</div>
+          <div class="logo-text">
+            <span class="logo-name">CliniQ</span>
+            <span class="logo-tagline">Aapka Swasth Saathi</span>
+          </div>
+        </div>
+        <button id="btn-api-settings" class="btn-settings" title="API Settings" aria-label="API Settings">⚙️</button>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="app-main">
+
+      <!-- API KEY SETUP SCREEN -->
+      <section id="screen-setup" class="screen active">
+        <div class="setup-hero">
+          <div class="setup-icon">🩺</div>
+          <h1>CliniQ mein aapka swagat hai!</h1>
+          <p class="setup-subtitle">Shuru karne ke liye Gemini API key darrein. Yeh free hai aur sirf aapke phone mein store hoti hai.</p>
+        </div>
+        <div class="card">
+          <label for="api-key-input" class="input-label">🔑 Gemini API Key</label>
+          <div class="api-key-row">
+            <input type="password" id="api-key-input" class="text-input" placeholder="AIzaSy..." autocomplete="off" spellcheck="false" />
+            <button id="btn-toggle-key" class="btn-icon-sm" title="Show/Hide key" aria-label="Toggle key visibility">👁️</button>
+          </div>
+          <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener" class="link-subtle">
+            🔗 Free API Key kaise milegi? Yahan click karein
+          </a>
+          <button id="btn-save-key" class="btn-primary btn-full">
+            ✅ Shuru Karein
+          </button>
+        </div>
+      </section>
+
+      <!-- HOME SCREEN -->
+      <section id="screen-home" class="screen hidden">
+
+        <!-- Quick Stat Bar -->
+        <div class="quick-bar">
+          <div class="quick-bar-item">
+            <span class="qb-icon">🛡️</span>
+            <span class="qb-text">Safe Guidance</span>
+          </div>
+          <div class="quick-bar-item">
+            <span class="qb-icon">🌐</span>
+            <span class="qb-text">Hinglish</span>
+          </div>
+          <div class="quick-bar-item">
+            <span class="qb-icon">⚡</span>
+            <span class="qb-text">Turant Jawab</span>
+          </div>
+        </div>
+
+        <!-- Input Section -->
+        <div class="card input-card">
+          <h2 class="section-title">Apni takleef batayein</h2>
+
+          <!-- Tab Switcher -->
+          <div class="tab-bar" role="tablist">
+            <button id="tab-text" class="tab-btn active" role="tab" aria-selected="true" aria-controls="input-text-panel">
+              ✍️ Type Karein
+            </button>
+            <button id="tab-voice" class="tab-btn" role="tab" aria-selected="false" aria-controls="input-voice-panel">
+              🎤 Bolein
+            </button>
+            <button id="tab-image" class="tab-btn" role="tab" aria-selected="false" aria-controls="input-image-panel">
+              📷 Photo
+            </button>
+          </div>
+
+          <!-- Text Input Panel -->
+          <div id="input-text-panel" class="input-panel active" role="tabpanel">
+            <textarea
+              id="symptom-text"
+              class="symptom-textarea"
+              placeholder="Jaise: sir mein dard ho raha hai, bukhar hai, 2 din se khana nahi khaya..."
+              rows="4"
+              aria-label="Symptoms text input"
+            ></textarea>
+            <div class="char-count"><span id="char-count">0</span>/500</div>
+          </div>
+
+          <!-- Voice Input Panel -->
+          <div id="input-voice-panel" class="input-panel hidden" role="tabpanel">
+            <div class="voice-area">
+              <button id="btn-voice" class="btn-voice" aria-label="Start voice recording">
+                <span class="voice-icon">🎤</span>
+                <span class="voice-label">Bolne ke liye dabayein</span>
+              </button>
+              <div id="voice-status" class="voice-status" aria-live="polite">Tayaar hoon...</div>
+              <div id="voice-transcript" class="voice-transcript" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <!-- Image Input Panel -->
+          <div id="input-image-panel" class="input-panel hidden" role="tabpanel">
+            <div class="image-area" id="image-drop-zone">
+              <input type="file" id="image-input" accept="image/*" class="file-input" aria-label="Upload medicine image" />
+              <label for="image-input" class="image-label">
+                <div id="image-preview-container" class="image-preview-container hidden">
+                  <img id="image-preview" class="image-preview" alt="Uploaded medicine image" />
+                  <button id="btn-remove-image" class="btn-remove-image" aria-label="Remove image">✕</button>
+                </div>
+                <div id="image-placeholder" class="image-placeholder">
+                  <span class="image-placeholder-icon">📦</span>
+                  <span>Dawai ki photo kheechain ya upload karein</span>
+                  <span class="image-hint">JPG, PNG – max 5MB</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Submit Button -->
+          <button id="btn-analyze" class="btn-primary btn-full btn-analyze">
+            <span class="btn-analyze-icon">🔍</span>
+            <span>Health Advice Lo</span>
+          </button>
+        </div>
+
+        <!-- Emergency Button -->
+        <button id="btn-find-clinic" class="btn-clinic">
+          📍 Nazdiki Clinic Dhundhein
+        </button>
+
+        <!-- Emergency Keywords Tip -->
+        <div class="tip-card">
+          <span class="tip-icon">💡</span>
+          <span>Agar seene mein dard, saans lene mein takleef, ya behoshi ho toh <strong>turant 108 call karein</strong></span>
+        </div>
+
+      </section>
+
+      <!-- RESULTS SCREEN -->
+      <section id="screen-results" class="screen hidden">
+
+        <button id="btn-back" class="btn-back">
+          ← Wapas Jayein
+        </button>
+
+        <!-- Loading State -->
+        <div id="results-loading" class="results-loading hidden">
+          <div class="loading-pulse">
+            <div class="pulse-ring"></div>
+            <div class="pulse-ring pulse-ring-2"></div>
+            <span class="pulse-icon">🩺</span>
+          </div>
+          <p class="loading-text">AI check kar raha hai...</p>
+          <p class="loading-sub">Thoda wait karein</p>
+        </div>
+
+        <!-- Results Content -->
+        <div id="results-content" class="hidden">
+
+          <!-- Result Card 1: What it could be -->
+          <div class="result-card result-card-blue">
+            <div class="result-header">
+              <span class="result-icon">🔍</span>
+              <h3 class="result-title">Kya ho sakta hai</h3>
+            </div>
+            <div id="result-condition" class="result-body"></div>
+          </div>
+
+          <!-- Result Card 2: What to do now -->
+          <div class="result-card result-card-green">
+            <div class="result-header">
+              <span class="result-icon">💊</span>
+              <h3 class="result-title">Abhi kya karein</h3>
+            </div>
+            <div id="result-action" class="result-body"></div>
+          </div>
+
+          <!-- Result Card 3: When to see a doctor -->
+          <div class="result-card result-card-orange">
+            <div class="result-header">
+              <span class="result-icon">🏥</span>
+              <h3 class="result-title">Doctor kab dikhayein</h3>
+            </div>
+            <div id="result-doctor" class="result-body"></div>
+          </div>
+
+          <!-- Clinic Button -->
+          <button id="btn-find-clinic-results" class="btn-clinic btn-clinic-results">
+            📍 Nazdiki Clinic Dhundhein
+          </button>
+
+          <!-- Another Query Button -->
+          <button id="btn-new-query" class="btn-secondary btn-full">
+            🔄 Naya Sawaal Poochein
+          </button>
+
+        </div>
+
+        <!-- Error State -->
+        <div id="results-error" class="results-error hidden">
+          <span class="error-icon">⚠️</span>
+          <p id="error-message" class="error-message">Kuch galat ho gaya. Dobara try karein.</p>
+          <button id="btn-retry" class="btn-secondary">🔄 Retry</button>
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- FOOTER DISCLAIMER -->
+    <footer class="app-footer">
+      <p>🩺 <strong>Yeh app sirf general health guidance deta hai. Yeh doctor nahi hai.</strong></p>
+      <p>Emergency mein 108 call karein.</p>
+    </footer>
+
+    <!-- API KEY SETTINGS MODAL -->
+    <div id="modal-settings" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-label="API Settings">
+      <div class="modal-box">
+        <div class="modal-header">
+          <h3>⚙️ API Settings</h3>
+          <button id="btn-close-modal" class="btn-icon-sm" aria-label="Close settings">✕</button>
+        </div>
+        <label for="api-key-update" class="input-label">Gemini API Key</label>
+        <div class="api-key-row">
+          <input type="password" id="api-key-update" class="text-input" placeholder="AIzaSy..." />
+          <button id="btn-toggle-key-modal" class="btn-icon-sm" aria-label="Toggle key visibility">👁️</button>
+        </div>
+        <button id="btn-update-key" class="btn-primary btn-full">💾 Save Karein</button>
+      </div>
+    </div>
+
+  </div><!-- end .app-wrapper -->
+
+  <script src="app.js"></script>
+</body>
+</html>

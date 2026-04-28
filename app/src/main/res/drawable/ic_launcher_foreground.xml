@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Letter Q for CliniQ -->
+    <path android:fillColor="#ffffff"
+        android:pathData="M54,22 C39.6,22 28,33.6 28,48 C28,60.2 36.4,70.4 47.8,73.4 L58,83.6 L63.8,77.8 L55.8,69.8 C56.6,69.9 57.3,70 58,70 C72.4,70 84,58.4 84,44 C84,29.6 72.4,18 58,18 Z M58,26 C67.9,26 76,34.1 76,44 C76,53.9 67.9,62 58,62 C48.1,62 40,53.9 40,44 C40,34.1 48.1,26 58,26 Z"/>
+</vector>
