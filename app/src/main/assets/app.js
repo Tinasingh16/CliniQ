@@ -6,7 +6,7 @@
 'use strict';
 
 // ── Constants ─────────────────────────────────────────────────
-const GEMINI_API_URL = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent';
+const GEMINI_API_URL = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent';
 const STORAGE_KEY    = 'cliniq_api_key';
 
 const EMERGENCY_KEYWORDS = [
